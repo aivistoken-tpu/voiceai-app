@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:        #1D9E75;
+  --teal-light:  rgba(29,158,117,0.12);
+  --amber:       #BA7517;
+  --amber-light: rgba(186,117,23,0.12);
+  --purple:      #534AB7;
+  --purple-light:rgba(83,74,183,0.12);
+  --blue:        #185FA5;
+  --blue-light:  rgba(24,95,165,0.12);
+  --red:         #EF4444;
+  --bg:          #080808;
+  --bg2:         #0f0f0f;
+  --bg3:         #161616;
+  --border:      rgba(255,255,255,0.08);
+  --text:        #F0F0F0;
+  --text2:       rgba(255,255,255,0.5);
+  --text3:       rgba(255,255,255,0.2);
+  --font:        'Syne', -apple-system, sans-serif;
+  --mono:        'DM Mono', monospace;
+  --radius:      12px;
+  --safe-top:    env(safe-area-inset-top, 44px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+#root { height: 100%; display: flex; flex-direction: column; max-width: 430px; margin: 0 auto; position: relative; }
+
+button { font-family: var(--font); cursor: pointer; border: none; outline: none; }
+input, textarea { font-family: var(--font); outline: none; }
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
+
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes blink   { 0%,100%{opacity:1} 50%{opacity:.15} }
+@keyframes ripple  { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(3);opacity:0} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse   { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)} 70%{box-shadow:0 0 0 10px rgba(239,68,68,0)} }
+@keyframes glow    { 0%,100%{opacity:.15} 50%{opacity:.3} }
+
+.animate-in { animation: fadeUp .3s ease forwards; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); }
+.card-press:active { transform: scale(.98); transition: transform .1s; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--text2); }
+.hint { color: var(--text3); font-size: 11px; font-family: var(--mono); letter-spacing: .5px; }
